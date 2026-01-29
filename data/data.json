@@ -1,0 +1,33 @@
+[
+    {
+        "name": "Panaderia",
+        "products": [ 
+            {"name": "Barra de pan", "price": 1.00 },
+            {"name": "Empanada de Atun", "price": 3.00 }
+        ]
+    },
+    {
+        "name": "Bebidas",
+        "products": [
+            {"name": "Agua", "price": 0.60 },
+            {"name": "Cerveza", "price": 1.10 }
+        ]
+    },
+    {
+        "name": "Frutas y Verduras",
+        "products": [
+            {"name": "Manzana", "price": 0.30 },
+            {"name": "Pera", "price": 0.25 },
+            {"name": "Lechuga", "price": 0.50 }
+        ]
+    },
+    {
+        "name": "Carniceria",
+        "products": [
+            {"name": "Pechuga de Pollo", "price": 2.25 },
+            {"name": "Filete de Ternera", "price": 5.00 },
+            {"name": "Rabo de Toro", "price": 4.00 },
+            {"name": "Hamburguesas de Ternera", "price": 1.50 }
+        ]
+    }
+]

@@ -1,19 +1,24 @@
 import { Product } from "../classes/product.js";
+import { ProductCategory } from "../classes/productCategory.js";
 
 export class ProductDatabase
 {
-    static getData() //Static hace nuestra funcion estatica
+    static async getData() // Static hace nuestra función estática
     {
+        const file = await fetch("../../data/data.json");
+        const json = await file.json();
+
         let categories = [];
 
-        let bakeryProducts = [];
-        let bread = new Product("Pan");
-        bakeryProducts.push(bread);
+        json.forEach(category => {
+            let products = [];
 
-        let bakeryCategory = new ProductCategory("Panadería", bakeryProducts);
+            category.products.forEach(product => {
+                products.push(new Product(product.name, product.price));
+            });
 
-        categories.push(bakeryCategory);
-
+            categories.push(new ProductCategory(category.name, products));
+        });
         return categories;
     }
 }
