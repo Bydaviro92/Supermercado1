@@ -5,7 +5,7 @@ export class ProductDatabase
 {
     static async getData() // Static hace nuestra función estática
     {
-        const file = await fetch("../../data/data.json");
+        const file = await fetch("./data/data.json");
         const json = await file.json();
 
         let categories = [];

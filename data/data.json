@@ -3,7 +3,8 @@
         "name": "Panaderia",
         "products": [ 
             {"name": "Barra de pan", "price": 1.00 },
-            {"name": "Empanada de Atun", "price": 3.00 }
+            {"name": "Empanada de Atun", "price": 3.00, "description": "Empanada rellena de atún, tomate, pimiento y huevo duro.", "category": "Salado", "destacado": true },
+            {"name": "Croissant", "price": 0.80 }
         ]
     },
     {
