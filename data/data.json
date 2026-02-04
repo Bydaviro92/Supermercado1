@@ -2,33 +2,37 @@
     {
         "name": "Panaderia",
         "products": [ 
-            {"name": "Barra de pan", "price": 1.00 },
-            {"name": "Empanada de Atun", "price": 3.00, "description": "Empanada rellena de atún, tomate, pimiento y huevo duro.", "category": "Salado", "destacado": true },
-            {"name": "Croissant", "price": 0.80 }
+            {"name": "Barra de pan", "price": 1.00, "image": "barra pan.jpg" },
+            {"name": "Empanada de Atun", "price": 3.00, "description": "Empanada rellena de atún, tomate, pimiento y huevo duro.", "category": "Salado", "destacado": true, "image": "empanada atun.jpg" },
+            {"name": "Empanada de Queso", "price": 2.80, "description": "Empanada rellena de queso mozzarella y tomate.", "category": "Salado", "image": "empanada queso.jpg" },
+            {"name": "Croissant", "price": 0.80, "image": "croasant.jpg" }
         ]
     },
     {
         "name": "Bebidas",
         "products": [
-            {"name": "Agua", "price": 0.60 },
-            {"name": "Cerveza", "price": 1.10 }
+            {"name": "Agua", "price": 0.60, "image": "agua.jpg" },
+            {"name": "Cerveza", "price": 1.10, "destacado": true, "image": "cerveza.jpg" },
+            {"name": "Refrescos", "price": 1.50, "image": "refrescos.jpg"},
+            {"name": "Bebidas alcoholicas", "price": 4.50, "image": "bebidas alcoholicas.jpg"}
         ]
     },
     {
         "name": "Frutas y Verduras",
         "products": [
-            {"name": "Manzana", "price": 0.30 },
-            {"name": "Pera", "price": 0.25 },
-            {"name": "Lechuga", "price": 0.50 }
+            {"name": "Manzana", "price": 0.30, "destacado": true, "image": "manzana.jpg" },
+            {"name": "Pera", "price": 0.25, "image": "pera.jpg" },
+            {"name": "Lechuga", "price": 0.50, "image": "lechuga.jpg" },
+            {"name": "Platano", "price": 0.60, "image": "platano.jpg" }
         ]
     },
     {
         "name": "Carniceria",
         "products": [
-            {"name": "Pechuga de Pollo", "price": 2.25 },
-            {"name": "Filete de Ternera", "price": 5.00 },
-            {"name": "Rabo de Toro", "price": 4.00 },
-            {"name": "Hamburguesas de Ternera", "price": 1.50 }
+            {"name": "Pechuga de Pollo", "price": 2.25, "destacado": true, "image": "pechuga de pollo.jpg" },
+            {"name": "Filete de Ternera", "price": 5.00, "image": "filete de ternera.jpg" },
+            {"name": "Hamburguesas de pollo", "price": 1.40, "image": "hamburguesas de pollo.jpg" },
+            {"name": "Hamburguesas de Ternera", "price": 1.50, "image": "hamburguesas de ternera.jpg" }
         ]
     }
 ]

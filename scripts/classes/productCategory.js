@@ -1,25 +1,24 @@
 import { Product } from "./product.js";
 
-export class ProductCategory
-{
-    constructor(name, products = [])
-    {
+export class ProductCategory {
+    constructor(name, products = []) {
         this.name = name;
         this.products = products;
     }
 
-    add(name)
-    {
+    add(name) {
         this.products.push(new Product(name));
     }
 
-    remove(name)
-    {
+    remove(name) {
         this.products = this.products.filter(p => p.name !== name);
     }
 
-    render(parent = document.getElementById('app'))
-    {
+    getFeaturedProducts() {
+        return this.products.filter(p => !!p.destacado);
+    }
+
+    render(parent = document.getElementById('app')) {
         if (!parent) parent = document.body;
 
         const section = document.createElement('section');
@@ -38,4 +37,4 @@ export class ProductCategory
         section.appendChild(ul);
         parent.appendChild(section);
     }
-}
+} 
