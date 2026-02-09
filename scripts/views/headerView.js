@@ -1,8 +1,9 @@
 export class HeaderView {
-    constructor(categories = [], onSelect = () => {}, cart = null) {
+    constructor(categories = [], onSelect = () => {}, cart = null, onViewCart = () => {}) {
         this.categories = categories;
         this.onSelect = onSelect;
         this.cart = cart;
+        this.onViewCart = onViewCart;
         this.element = null;
         this._dropdownOpen = false;
         this._onDocClick = this._onDocClick.bind(this);
@@ -52,7 +53,11 @@ export class HeaderView {
         cartBtn.innerHTML = '🛒 <span class="cart-count">0</span>';
         cartBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            this.toggleDropdown();
+            if (this._dropdownOpen) {
+                this.closeDropdown();
+            } else {
+                this.onViewCart();
+            }
         });
         cartWrap.appendChild(cartBtn);
 

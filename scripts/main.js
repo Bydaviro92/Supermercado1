@@ -1,6 +1,7 @@
 import { ProductDatabase } from "./database/productDatabase.js";
 import { HeaderView } from "./views/headerView.js";
 import { ProductCategoryView } from "./views/productsCategoryView.js";
+import { CartView } from "./views/cartView.js";
 import { Cart } from "./cart.js";
 
 export class Main {
@@ -14,7 +15,7 @@ export class Main {
 
     async init() {
         this.categories = await ProductDatabase.getData();
-        this.header = new HeaderView(this.categories, (name) => this.onCategorySelected(name), this.cart);
+        this.header = new HeaderView(this.categories, (name) => this.onCategorySelected(name), this.cart, () => this.showCart());
         this.header.render(document.body);
         await this.showHome();
     }
@@ -42,6 +43,11 @@ export class Main {
             p.textContent = 'Categoría no encontrada';
             this.container.appendChild(p);
         }
+    }
+
+    showCart() {
+        const cartView = new CartView(this.cart, this.container, () => this.showHome());
+        cartView.render();
     }
 }
 
