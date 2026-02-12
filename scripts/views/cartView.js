@@ -1,8 +1,9 @@
 export class CartView {
-    constructor(cart = null, container = null, onBack = () => {}) {
+    constructor(cart = null, container = null, onBack = () => {}, onCheckout = () => {}) {
         this.cart = cart;
         this.container = container || document.getElementById('app');
         this.onBack = onBack;
+        this.onCheckout = onCheckout;
     }
 
     clear() {
@@ -133,7 +134,14 @@ export class CartView {
             checkoutBtn.className = 'checkout-btn';
             checkoutBtn.textContent = 'Proceder al pago';
             checkoutBtn.addEventListener('click', () => {
-                alert('Función de pago aún no implementada');
+                // Llamar al callback de pago (la app decide cómo crear y almacenar el pedido)
+                try {
+                    this.onCheckout(this.cart);
+                } catch (e) {
+                    console.error('onCheckout error', e);
+                }
+                // Re-render para reflejar cambios (por ejemplo, si la app vació la cesta)
+                this.render();
             });
 
             actions.appendChild(clearBtn);

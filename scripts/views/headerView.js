@@ -1,9 +1,10 @@
 export class HeaderView {
-    constructor(categories = [], onSelect = () => {}, cart = null, onViewCart = () => {}) {
+    constructor(categories = [], onSelect = () => {}, cart = null, onViewCart = () => {}, onViewOrders = () => {}) {
         this.categories = categories;
         this.onSelect = onSelect;
         this.cart = cart;
         this.onViewCart = onViewCart;
+        this.onViewOrders = onViewOrders;
         this.element = null;
         this._dropdownOpen = false;
         this._onDocClick = this._onDocClick.bind(this);
@@ -46,6 +47,17 @@ export class HeaderView {
         // Cart button + dropdown
         const cartWrap = document.createElement('div');
         cartWrap.className = 'cart-wrap';
+
+        // Orders button
+        const ordersBtn = document.createElement('button');
+        ordersBtn.type = 'button';
+        ordersBtn.className = 'orders-btn';
+        ordersBtn.textContent = 'Pedidos';
+        ordersBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            this.onViewOrders();
+        });
+        cartWrap.appendChild(ordersBtn);
 
         const cartBtn = document.createElement('button');
         cartBtn.type = 'button';
