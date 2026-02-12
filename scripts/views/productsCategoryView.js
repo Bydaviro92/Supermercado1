@@ -42,7 +42,7 @@ export class ProductCategoryView {
                 if (prod.image) {
                     const img = document.createElement('img');
                     img.className = 'product-image';
-                    img.src = prod.image;
+                    img.src = "Images/" + prod.image;
                     img.alt = prod.name;
                     card.appendChild(img);
                 }
