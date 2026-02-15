@@ -103,7 +103,55 @@ main#app { padding: 24px; max-width: 1100px; margin: 0 auto; }
 
 .product-card h3 { margin: 0 0 8px 0; font-size: 1.05rem; }
 .product-card .desc { color: var(--muted); margin: 0 0 12px 0; font-size: 0.95rem; }
-.product-card .price { font-weight: 600; color: var(--accent); margin: 0; }
+.product-card .price { font-weight: 600; color: var(--accent); margin: 0 0 14px 0; }
+
+/* Product Actions */
+.product-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.add-btn {
+    flex: 1;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 6px;
+    background: var(--accent);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.add-btn:hover {
+    background: #a00000;
+    box-shadow: 0 4px 12px rgba(190,0,0,0.3);
+    transform: translateY(-2px);
+}
+
+.add-btn:active {
+    transform: translateY(0);
+}
+
+.add-btn.added {
+    background: #22c55e;
+    animation: pulse-added 0.6s ease-out;
+}
+
+@keyframes pulse-added {
+    0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    }
+}
 
 @media (max-width: 520px) {
     header { padding: 12px; }
@@ -293,6 +341,119 @@ main#app { padding: 24px; max-width: 1100px; margin: 0 auto; }
     box-shadow: 0 4px 12px rgba(190,0,0,0.3);
 }
 
+/* Orders View Styles */
+.orders-view {
+    background: var(--bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.orders-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    background: var(--card);
+}
+
+.orders-header h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: #222;
+}
+
+.empty-orders {
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty-orders p {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.orders-list {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.order-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: var(--card);
+    padding: 18px;
+    transition: all 0.2s ease;
+}
+
+.order-card:hover {
+    box-shadow: 0 6px 18px rgba(20,20,20,0.08);
+    border-color: rgba(190,0,0,0.2);
+}
+
+.order-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.order-meta div {
+    display: flex;
+    flex-direction: column;
+}
+
+.order-meta strong {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.order-meta div > *:not(strong) {
+    font-size: 1rem;
+    color: #222;
+    font-weight: 500;
+}
+
+.order-items {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.order-items thead {
+    background: #f9fafb;
+}
+
+.order-items th {
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #666;
+    border-bottom: 1px solid #d1d5db;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.order-items td {
+    padding: 12px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #333;
+}
+
+.order-items tbody tr:last-child td {
+    border-bottom: none;
+}
+
 @media (max-width: 768px) {
     .cart-header {
         flex-direction: column;
@@ -319,6 +480,30 @@ main#app { padding: 24px; max-width: 1100px; margin: 0 auto; }
 
     .clear-btn, .checkout-btn {
         width: 100%;
+    }
+
+    .orders-header {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .orders-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .order-meta {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .order-items {
+        font-size: 0.85rem;
+    }
+
+    .order-items th,
+    .order-items td {
+        padding: 8px;
     }
 }
 

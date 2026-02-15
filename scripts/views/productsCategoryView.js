@@ -67,8 +67,14 @@ export class ProductCategoryView {
                 addBtn.addEventListener('click', () => {
                     if (this.cart) {
                         this.cart.add(prod);
+                        addBtn.classList.add('added');
                         addBtn.textContent = 'Añadido ✓';
-                        setTimeout(() => addBtn.textContent = 'Añadir a la cesta', 900);
+                        addBtn.disabled = true;
+                        setTimeout(() => {
+                            addBtn.classList.remove('added');
+                            addBtn.textContent = 'Añadir a la cesta';
+                            addBtn.disabled = false;
+                        }, 1200);
                     } else {
                         alert('No hay cesta disponible');
                     }
